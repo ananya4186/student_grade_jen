@@ -1,8 +1,21 @@
-m1 = float(input("Enter marks for subject 1: "))
-m2 = float(input("Enter marks for subject 2: "))
-m3 = float(input("Enter marks for subject 3: "))
-m4 = float(input("Enter marks for subject 4: "))
-m5 = float(input("Enter marks for subject 5: "))
+import sys
+
+if len(sys.argv) == 6:
+    script_name = sys.argv[0]
+    m1 = float(sys.argv[1])
+    m2 = float(sys.argv[2])
+    m3 = float(sys.argv[3])
+    m4 = float(sys.argv[4])
+    m5 = float(sys.argv[5])
+    print("User provided input values:")
+else:
+    script_name = sys.argv[0]
+    m1 = 80.0
+    m2 = 75.0
+    m3 = 90.0
+    m4 = 85.0
+    m5 = 70.0
+    print("No input given – using default marks:")
 
 average = (m1 + m2 + m3 + m4 + m5) / 5
 
@@ -17,5 +30,7 @@ elif average >= 60:
 else:
     grade = "Fail"
 
-print(f"Average marks: {average}")
-print(f"Grade: {grade}")
+print("Script Name:", script_name)
+print("Marks:", m1, m2, m3, m4, m5)
+print("Average marks:", average)
+print("Grade:", grade)
